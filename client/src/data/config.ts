@@ -1,4 +1,5 @@
-import { RESPONSE_TIME } from '@portfolio/shared';
+// The subpath (not the package root) keeps the zod contact schema out of the main bundle: it is loaded by the contact form on demand.
+import { RESPONSE_TIME } from '@portfolio/shared/site';
 import type { SiteConfig } from './types';
 
 // The public address, used everywhere on the site (contact section, command palette, CV, legal notices, footer link).

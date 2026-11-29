@@ -1,12 +1,16 @@
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { ArrowRight, CircleCheck, Send } from 'lucide-react';
-import { contactSchema } from '@portfolio/shared';
-import { contactService } from '../services/contact.service';
 import { enquiryOptions, siteConfig, type EnquiryType } from '../data';
 import { useLens } from '../hooks/useLens';
 import Turnstile from './Turnstile';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
+
+// The validation schema (zod) and the API client (axios) are about 135 KB of JavaScript that only the submit needs, so they
+// load on demand instead of with the page. A dynamic import is cached, so calling this on first focus (a head start) and
+// again on submit costs nothing extra.
+const loadSubmitDeps = () =>
+	Promise.all([import('@portfolio/shared'), import('../services/contact.service')]);
 interface Props {
 	/** Controlled enquiry type (the home page's contact panel, so its heading can follow it). Omit to let the form manage it. */
 	type?: EnquiryType;
@@ -77,6 +81,7 @@ export default function ContactForm({ type: controlledType, onTypeChange }: Prop
 	async function submit(e: FormEvent) {
 		e.preventDefault();
 		setError('');
+		const [{ contactSchema }, { contactService }] = await loadSubmitDeps();
 		const parsed = contactSchema.safeParse({
 			...common,
 			type,
@@ -120,7 +125,12 @@ export default function ContactForm({ type: controlledType, onTypeChange }: Prop
 	}
 
 	return (
-		<form onSubmit={submit} className="card relative flex flex-col gap-4" noValidate>
+		<form
+			onSubmit={submit}
+			onFocusCapture={() => void loadSubmitDeps()}
+			className="card relative flex flex-col gap-4"
+			noValidate
+		>
 			<span className="meta">
 				Step {step} of {lastStep}
 			</span>
