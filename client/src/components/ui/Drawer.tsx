@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence } from 'motion/react';
+import * as m from 'motion/react-m';
 import { X } from 'lucide-react';
 import { useOverlay } from '../../hooks/useOverlay';
+import { useMotionReady } from '../../lib/motionFeatures';
 
 interface Props {
 	open: boolean;
@@ -25,16 +27,18 @@ export default function Drawer({ open, onClose, label, title, footer, children }
 	const panelRef = useRef<HTMLDivElement>(null);
 	const [mounted, setMounted] = useState(false);
 	useEffect(() => setMounted(true), []);
+	const motionReady = useMotionReady();
 	useOverlay({ open, onClose, panelRef });
 
 	if (!mounted) return null;
 	return createPortal(
 		<AnimatePresence>
 			{open && (
-				<motion.div
+				<m.div
 					key="drawer"
 					variants={backdrop}
-					initial="hidden"
+					// Hidden only when the animation engine is ready; otherwise show at once (see lib/motionFeatures.ts).
+					initial={motionReady ? 'hidden' : false}
 					animate="show"
 					exit="hidden"
 					transition={{ duration: 0.2 }}
@@ -43,7 +47,7 @@ export default function Drawer({ open, onClose, label, title, footer, children }
 						if (e.target === e.currentTarget) onClose();
 					}}
 				>
-					<motion.div
+					<m.div
 						ref={panelRef}
 						role="dialog"
 						aria-modal="true"
@@ -71,8 +75,8 @@ export default function Drawer({ open, onClose, label, title, footer, children }
 								{footer}
 							</div>
 						)}
-					</motion.div>
-				</motion.div>
+					</m.div>
+				</m.div>
 			)}
 		</AnimatePresence>,
 		document.body,

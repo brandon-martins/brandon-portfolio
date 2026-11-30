@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { MotionConfig } from 'motion/react';
+import { LazyMotion, MotionConfig } from 'motion/react';
 import { LensProvider, useLens } from '../hooks/useLens';
 import { PaletteProvider } from '../hooks/usePalette';
 import { ThemeProvider } from '../hooks/useTheme';
@@ -8,6 +8,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import CommandPalette from '../components/CommandPalette';
 import BackToTopButton from '../components/BackToTopButton';
+import { loadMotionFeatures } from '../lib/motionFeatures';
 
 // Scrolls to the #hash target on in-site links, or back to the top on a new page. Needed because
 // the router doesn't restore scroll position for hash links by default.
@@ -42,23 +43,26 @@ export default function RootLayout() {
 		<ThemeProvider>
 			<LensProvider>
 				<PaletteProvider>
-					<MotionConfig reducedMotion="user">
-						{/* First tab stop: lets keyboard users skip the header. Visible only on focus. */}
-						<a
-							href="#main"
-							className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[9999] focus:rounded-full focus:bg-acc focus:px-5 focus:py-2.5 focus:text-onacc"
-						>
-							Skip to content
-						</a>
-						<ScrollManager />
-						<Header />
-						<main id="main">
-							<Outlet />
-						</main>
-						<Footer />
-						<BackToTopButton />
-						<CommandPalette />
-					</MotionConfig>
+					{/* `strict` makes any leftover full `motion` component throw in dev, so nothing pulls the engine back into the main bundle. */}
+					<LazyMotion features={loadMotionFeatures} strict>
+						<MotionConfig reducedMotion="user">
+							{/* First tab stop: lets keyboard users skip the header. Visible only on focus. */}
+							<a
+								href="#main"
+								className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[9999] focus:rounded-full focus:bg-acc focus:px-5 focus:py-2.5 focus:text-onacc"
+							>
+								Skip to content
+							</a>
+							<ScrollManager />
+							<Header />
+							<main id="main">
+								<Outlet />
+							</main>
+							<Footer />
+							<BackToTopButton />
+							<CommandPalette />
+						</MotionConfig>
+					</LazyMotion>
 				</PaletteProvider>
 			</LensProvider>
 		</ThemeProvider>

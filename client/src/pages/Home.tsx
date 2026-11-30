@@ -1,5 +1,5 @@
 import { useEffect, useState, type ComponentType } from 'react';
-import { motion } from 'motion/react';
+import * as m from 'motion/react-m';
 import { siteConfig, type SectionId } from '../data';
 import { useLens } from '../hooks/useLens';
 import Seo from '../components/Seo';
@@ -59,13 +59,13 @@ export default function Home() {
 				{lens.order.map((id) => {
 					const Section = sections[id];
 					return (
-						<motion.div
+						<m.div
 							key={id}
 							layout={animateOrder ? 'position' : false}
 							transition={{ duration: 0.3 }}
 						>
 							<Section />
-						</motion.div>
+						</m.div>
 					);
 				})}
 			</div>

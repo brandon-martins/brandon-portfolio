@@ -1,17 +1,22 @@
+import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
-import { motion, useScroll } from 'motion/react';
+import { useScroll } from 'motion/react';
+import * as m from 'motion/react-m';
 import { getProject, projects } from '../data';
 import { GitHubLogo } from '../assets';
 import Seo from '../components/Seo';
 import BrandIcon from '../components/ui/BrandIcon';
 import NotFound from './NotFound';
 import { pageTitle } from '../utils/seo';
+import { startMotion } from '../lib/motionFeatures';
 
 // One case-study page per project, pre-rendered from routes.tsx. Unknown slugs fall back to the 404 page.
 export default function ProjectDetail() {
 	const { slug = '' } = useParams();
 	const { scrollYProgress } = useScroll();
+	// The reading-progress bar animates from the first scroll, so load the animation engine now, not on first interaction.
+	useEffect(() => startMotion(), []);
 	const project = getProject(slug);
 	if (!project) return <NotFound />;
 
@@ -37,7 +42,7 @@ export default function ProjectDetail() {
 				path={`/projects/${project.slug}`}
 			/>
 			{/* Reading-progress bar. Motion drives it from scroll position; it is decorative, so aria-hidden. */}
-			<motion.div
+			<m.div
 				aria-hidden
 				style={{ scaleX: scrollYProgress }}
 				className="fixed inset-x-0 top-0 z-[9999] h-0.5 origin-left bg-acc"
