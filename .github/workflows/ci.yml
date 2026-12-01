@@ -25,3 +25,6 @@ jobs:
         # warning instead of failing the job. Remove `continue-on-error` once performance is fixed and stable.
         continue-on-error: true
         run: npx lhci autorun
+      - name: Lighthouse scores (shown on the run summary)
+        if: always()
+        run: node client/scripts/lighthouse-summary.mjs
