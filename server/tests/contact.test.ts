@@ -5,10 +5,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const create = vi.fn();
 const sendContactEmails = vi.fn().mockResolvedValue(undefined);
-vi.mock('../models/ContactMessage.js', () => ({ default: { create } }));
-vi.mock('../services/mail.js', () => ({ sendContactEmails }));
+vi.mock('../src/models/ContactMessage.js', () => ({ default: { create } }));
+vi.mock('../src/services/mail.js', () => ({ sendContactEmails }));
 
-const { createApp } = await import('../app.js');
+const { createApp } = await import('../src/app.js');
 const app = createApp();
 
 const valid = {
