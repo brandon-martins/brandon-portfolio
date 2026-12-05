@@ -1,17 +1,18 @@
 import type { Qualification } from './types';
 
-// Degree and certifications. A degree can link to its capstone project via `capstoneSlug`.
-// Certifications and courses are listed newest first, which is also the order the carousel shows them in. `kind` says
+// Qualifications. An entry with a `capstoneSlug` (or a degree) is shown as a full card at the top and links to its capstone
+// project; everything else goes in the carousel.
+// The carousel entries are listed newest first, which is also the order it shows them in. `kind` says
 // which each is. Add `credentialUrl` to an entry to show a "Verify credential" link on its card. Only add a link that
 // anyone can open to confirm the credential (an issuer's or badge platform's public page); leave it out for entries with
 // none, such as internal training. It must be an https URL (a test checks this).
 export const qualifications: Qualification[] = [
 	{
-		id: 'degree',
-		kind: 'Degree',
-		title: '[Degree or diploma title]',
-		issuer: '[Institution]',
-		year: '[Year]',
+		id: 'information-systems-engineering',
+		kind: 'Certification',
+		title: 'Information Systems Engineering',
+		issuer: 'Computer Training Institute (CTI)',
+		year: '2005',
 		capstoneSlug: 'capstone-placeholder',
 	},
 	{
@@ -116,13 +117,6 @@ export const qualifications: Qualification[] = [
 		credentialUrl: 'https://www.sololearn.com/certificates/CT-7EQDZ3T8',
 	},
 	{
-		id: 'javascript-developer',
-		kind: 'Certification',
-		title: 'JavaScript Developer Certificate',
-		issuer: 'SoloLearn',
-		year: '2017',
-	},
-	{
 		id: 'java-fundamentals',
 		kind: 'Certification',
 		title: 'Java Programming Fundamentals',
@@ -191,12 +185,5 @@ export const qualifications: Qualification[] = [
 		title: 'Job Control Language (JCL) & Mainframe/MVS',
 		issuer: 'Standard Bank Training',
 		year: '2012',
-	},
-	{
-		id: 'information-systems-engineering',
-		kind: 'Certification',
-		title: 'Information Systems Engineering',
-		issuer: 'Computer Training Institute (CTI)',
-		year: '2005',
 	},
 ];

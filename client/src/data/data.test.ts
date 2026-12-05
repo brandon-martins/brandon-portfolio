@@ -9,6 +9,7 @@ import {
 	projects,
 	qualifications,
 	siteConfig,
+	testimonials,
 	termsOfUse,
 } from './index';
 
@@ -72,7 +73,8 @@ describe('data layer integrity', () => {
 	it('keeps certifications and courses complete, unique and newest first', () => {
 		const ids = qualifications.map((q) => q.id);
 		expect(new Set(ids).size).toBe(ids.length);
-		const certs = qualifications.filter((q) => q.kind !== 'Degree');
+		// Entries with a capstone link are shown as full cards instead, so they sit outside the carousel's date order.
+		const certs = qualifications.filter((q) => q.kind !== 'Degree' && !q.capstoneSlug);
 		for (const c of certs) {
 			expect(c.title.trim(), c.id).not.toBe('');
 			expect(c.issuer.trim(), c.id).not.toBe('');
@@ -84,6 +86,18 @@ describe('data layer integrity', () => {
 		expect(years, 'certifications and courses must be newest first').toEqual(
 			[...years].sort((a, b) => b - a),
 		);
+	});
+
+	// Testimonials sit in cards on the home page, so they stay short. Trim with "…" from the person's own words instead.
+	it('keeps testimonials complete and short enough for a card', () => {
+		const MAX_CHARS = 220;
+		for (const t of testimonials) {
+			for (const field of [t.quote, t.name, t.role, t.company])
+				expect(field.trim(), t.name).not.toBe('');
+			expect(t.quote.length, `${t.name}: ${t.quote.length} characters`).toBeLessThanOrEqual(
+				MAX_CHARS,
+			);
+		}
 	});
 
 	// The footer link and every other mailto must use the same address.
