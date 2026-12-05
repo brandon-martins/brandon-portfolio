@@ -23,7 +23,7 @@ export const siteConfig: SiteConfig = {
 		height: 747,
 	},
 	responseTime: RESPONSE_TIME, // shared with the server's acknowledgement email
-	stats: { years: '15+', projects: '[##]' },
+	stats: { years: '15+', projects: '30+' },
 	social: [
 		{
 			label: 'GitHub',
