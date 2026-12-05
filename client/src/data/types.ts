@@ -26,6 +26,7 @@ export interface SiteConfig {
 	availability: { open: boolean; label: string };
 	cvUrl: string;
 	bookingUrl: string;
+	portrait: { src: string; alt: string; width: number; height: number };
 	responseTime: string;
 	stats: { years: string; projects: string };
 	social: { label: string; href: string; icon: SocialIcon }[];

@@ -13,8 +13,15 @@ export const siteConfig: SiteConfig = {
 	location: 'Johannesburg, South Africa',
 	availability: { open: true, label: 'Open to opportunities · Johannesburg' },
 	cvUrl: '/cv.pdf',
-	// Falls back to the on-page contact form until a booking link (e.g. Cal.com) is configured.
-	bookingUrl: import.meta.env.VITE_BOOKING_URL || '#contact',
+	// VITE_BOOKING_URL can override the Cal.com page per environment; with no override the live page is used.
+	bookingUrl: import.meta.env.VITE_BOOKING_URL || 'https://cal.com/brandon-martins',
+	// Hero portrait. The file is in client/public; width and height reserve the space so the page doesn't shift while it loads.
+	portrait: {
+		src: '/portrait.webp',
+		alt: 'Brandon Martins at his desk, with code open on his monitors',
+		width: 1000,
+		height: 747,
+	},
 	responseTime: RESPONSE_TIME, // shared with the server's acknowledgement email
 	stats: { years: '15+', projects: '[##]' },
 	social: [
@@ -25,9 +32,9 @@ export const siteConfig: SiteConfig = {
 		},
 		{
 			label: 'LinkedIn',
-			href: 'https://www.linkedin.com/in/',
+			href: 'https://www.linkedin.com/in/bjmartins',
 			icon: 'linkedin',
-		}, // TODO
+		},
 		{
 			label: 'Email',
 			href: `mailto:${EMAIL}`,
