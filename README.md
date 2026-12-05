@@ -89,8 +89,8 @@ npm run dev                          # builds shared, then client :5173, server 
 ## Before launch: placeholders and decisions
 
 - Bracketed copy (`[Impact bullet…]`, `[Year]`, `[##]`, testimonials, process steps, case-study text) in `client/src/data/`
-- `siteConfig.email`, LinkedIn URL, `VITE_BOOKING_URL`
-- `client/public/cv.pdf` and `og-default.png` (1200×630); portrait photo and project screenshots
+- `siteConfig.email`
+- `client/public/cv.pdf` and `og-default.png` (1200×630); project screenshots
 - Turnstile keys (`VITE_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET`) and SMTP credentials
 - **Legal review:** have `data/legal.ts` reviewed by a South African lawyer. Confirm the service providers named (email, database, hosting, Cloudflare), whether any process data outside South Africa, and decide a fixed retention period (the notice currently says "a reasonable time"; nothing deletes messages automatically). Consider storing the notice version with each message as evidence of consent.
 

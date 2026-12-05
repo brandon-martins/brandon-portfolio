@@ -53,9 +53,15 @@ export default function Hero() {
 				</div>
 			</div>
 			<div className="grid flex-[1_1_360px] grid-cols-2 gap-4">
-				<div className="placeholder col-span-2 flex h-[240px] items-center justify-center sm:h-[300px]">
-					[Portrait photo]
-				</div>
+				{/* Above the fold, so it loads first; the crop keeps the face in frame on the wide card. */}
+				<img
+					src={siteConfig.portrait.src}
+					alt={siteConfig.portrait.alt}
+					width={siteConfig.portrait.width}
+					height={siteConfig.portrait.height}
+					fetchPriority="high"
+					className="col-span-2 h-[240px] w-full rounded-xl object-cover object-[66%_20%] sm:h-[300px]"
+				/>
 				{stats.map((s) => (
 					<div key={s.label} className="card">
 						<div className="font-display text-[44px] font-bold leading-tight">{s.value}</div>
