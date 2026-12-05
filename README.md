@@ -28,6 +28,8 @@ portfolio/
 ├── eslint.config.js
 ├── client/               # Vite + React app            (moduleResolution: bundler, extensionless imports)
 ├── server/               # Express API                 (module: NodeNext, `.js` import extensions)
+│   ├── src/              # the API: server.ts (starts it), app.ts, configs/, controllers/, middleware/, models/, routes/, services/
+│   └── tests/            # Vitest + supertest, beside src/ rather than inside it
 └── packages/
     └── shared/           # @portfolio/shared           (compiled ESM + .d.ts in dist/)
 ```
@@ -35,6 +37,7 @@ portfolio/
 **Why this structure.**
 
 - _Workspaces, not separate repos or folders:_ one lockfile and one install keep versions from drifting, CI is a single `npm ci`, and it is the only layout that lets two packages share code without copying or publishing it.
+- _The API lives in `server/src`, its tests in `server/tests`._ Keeping the tests beside `src/` instead of inside it means they are never compiled into `dist/`, so `node dist/server.js` stays the start command and nothing about deployment changes.
 - _A root `node_modules` is expected._ Workspaces hoist shared dependencies there (that is what the "extra" `node_modules` is). Do not run `npm install` inside `client/` or `server/`; run it at the root.
 - _`packages/shared` exists because the schemas had already drifted_ (the client rejected a filled honeypot while the server deliberately returns a silent success). One schema now defines the form's contract on both sides.
 - _Shared is compiled to `dist/`, not consumed as raw `.ts`,_ because the server compiles with NodeNext and runs `node dist/server.js`, while the client uses a bundler. Compiled ESM with an `exports` map works for both.
